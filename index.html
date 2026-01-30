@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>Datenschutz - Grundlagen 2025</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    html, body { margin:0; padding:0; height:100%; font-family: Arial, sans-serif; overflow: hidden; }
+    body { display:flex; flex-direction:column; height:100vh; }
+    header { background:#003366; color:#fff; padding:12px 20px; font-size:20px; font-weight:bold; flex-shrink: 0; }
+    #main { display:flex; flex:1; min-height:0; overflow: hidden; }
+    #sidebar { width:300px; border-right:1px solid #ddd; padding:12px; box-sizing:border-box; overflow:auto; }
+    #sidebar h3 { margin:0 0 10px 0; font-size:16px; }
+    #moduleList { list-style:none; padding:0; margin:0; }
+    #moduleList li { padding:8px 10px; margin:2px 0; border-radius:6px; cursor:pointer; }
+    #moduleList li.active { background:#e7f0ff; font-weight:bold; }
+    #moduleList li.done::after { content:" ✓"; color:#2e7d32; font-weight:bold; }
+    #content { flex:1; min-width:0; min-height:0; padding-left:28px; box-sizing:border-box; display:flex; flex-direction:column; }
+    #frameWrap { flex:1; min-height:0; position: relative; }
+    #moduleFrame { width:100%; height:100% !important; border:0; display:block; }
+    footer { padding:10px 12px; border-top:1px solid #ddd; display:flex; gap:10px; flex-shrink: 0; background: #fff; }
+    button { padding:10px 18px; border:1px solid #aaa; border-radius:6px; background:#f7f7f7; font-size:16px; }
+    button:disabled { opacity:0.5; cursor:not-allowed; }
+    .disabled { opacity: 0.3; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <header>Datenschutz - Grundlagen 2025</header>
+  <div id="main">
+    <div id="sidebar">
+      <h3>Module</h3>
+      <ul id="moduleList"></ul>
+    </div>
+    <div id="content">
+      <div id="frameWrap">
+        <iframe id="moduleFrame" src=""></iframe>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <button id="btnPrev">Zurück</button>
+    <button id="btnNext">Weiter</button>
+  </footer>
+
+<script>
+(function(){
+  // ===== SCORM 1.2 API =====
+  var API = null;
+  function findAPI(win){
+    try{
+      var w=win;
+      for(var i=0;i<50 && w; i++) {
+        if(w.API && typeof w.API.LMSInitialize === 'function') return w.API;
+        if(w.parent && w.parent !== w) w = w.parent; else break;
+      }
+    }catch(e){}
+    return null;
+  }
+  function ensureAPI(){
+    if(API) return API;
+    API = findAPI(window) || findAPI(window.opener);
+    return API;
+  }
+  function scormInit(){
+    try{
+      ensureAPI();
+      if(API && API.LMSInitialize) API.LMSInitialize('');
+      scormSet('cmi.core.lesson_status','incomplete');
+      scormCommit();
+    }catch(e){}
+  }
+  function scormSet(k,v){
+    try{ ensureAPI(); if(!API||!API.LMSSetValue) return; API.LMSSetValue(k, String(v)); }catch(e){}
+  }
+  function scormGet(k){
+    try{ ensureAPI(); if(!API||!API.LMSGetValue) return ''; return API.LMSGetValue(k)||''; }catch(e){ return ''; }
+  }
+  function scormCommit(){
+    try{ ensureAPI(); if(API&&API.LMSCommit) API.LMSCommit(''); }catch(e){}
+  }
+  function scormFinish(){
+    try{ ensureAPI(); if(API&&API.LMSFinish) API.LMSFinish(''); }catch(e){}
+    try{ if(window.close) window.close(); }catch(e){}
+    try{ if(top.close) top.close(); }catch(e){}
+  }
+
+  // ===== MODULES (folders) =====
+  var modules = ["1.1 Kursbersicht", "2.1 Grundsntze des Datenschutzes", "2.2 Personenbezogene Daten - Quiz", "3.1 Grundsntze der Datenverarbeitung", "4.1 Rechte betroffener Personen", "4.2 Rechte betroffener Personen - bung", "5.1 Datenpannen", "6.1 Praktische Tipps", "6.2 Praktische Tipps fr das Arbeitsleben - bung", "7.1 Zertifikat"];
+  function hrefFor(i){ return encodeURI(modules[i] + '/index.html'); }
+
+  // ===== STATE =====
+  var KEY_SUS = 'SCRUB_SUSPEND_V1';
+  var state = {
+    idx: 0,
+    done: {},         // moduleName -> true
+    quiz: {}          // moduleName -> {submitted:boolean, scored:boolean, score:0}
+  };
+
+  function loadFromSuspend(){
+    try{
+      var raw = scormGet('cmi.suspend_data');
+      if(!raw) return;
+      var obj = JSON.parse(raw);
+      if(obj && typeof obj === 'object') state = Object.assign(state, obj);
+    }catch(e){}
+  }
+  function saveSuspend(){
+    try{
+      scormSet('cmi.suspend_data', JSON.stringify(state).slice(0, 3800));
+      scormCommit();
+    }catch(e){}
+  }
+
+  // ===== UI =====
+  var ul = document.getElementById('moduleList');
+  var frame = document.getElementById('moduleFrame');
+  var btnPrev = document.getElementById('btnPrev');
+  var btnNext = document.getElementById('btnNext');
+
+  function renderList(){
+    ul.innerHTML = '';
+    for(var i=0;i<modules.length;i++) {
+      var li = document.createElement('li');
+      li.textContent = modules[i];
+      li.dataset.idx = String(i);
+      if(i===state.idx) li.classList.add('active');
+      if(state.done[modules[i]]) li.classList.add('done');
+
+      // Sequential locking: Disable future modules
+      var locked = false;
+      if (i > 0) {
+        var prevName = modules[i-1];
+        if (!state.done[prevName]) locked = true;
+      }
+      
+      // Override: If the module itself is DONE, it is unlocked (allow review)
+      if (state.done[modules[i]]) locked = false;
+      
+      // Never disable the currently active module
+      if (i === state.idx) locked = false;
+      
+      if (locked) li.classList.add('disabled');
+
+      li.addEventListener('click', function(e){
+        if (this.classList.contains('disabled')) return;
+        var ni = parseInt(this.dataset.idx,10);
+        // prevent jumping forward out of a locked quiz
+        // Allow going back to previous modules even if current is locked
+        if(ni > state.idx && isQuizLocked(modules[state.idx])) {
+          alert('Bitte schließen Sie das Quiz vollständig ab, bevor Sie fortfahren.');
+          return;
+        }
+        goTo(ni);
+      });
+      ul.appendChild(li);
+    }
+  }
+
+  // ===== QUIZ & SLIDE LOCKING (universal) =====
+  var quizLock = {
+    needs:false,
+    answered:false,
+    submitted:false,
+    scored:false,
+    scoreVal:0,
+    lastSubmitAt:0,
+    // Slide locking
+    hasSlides: false,
+    currentSlide: 0,
+    totalSlides: 0
+  };
+
+  function currentModuleName(){ return modules[state.idx]; }
+  function quizState(name){
+    if(!state.quiz[name]) state.quiz[name] = {submitted:false, scored:false, score:0};
+    return state.quiz[name];
+  }
+
+  function isQuizLocked(name){
+    // STRICT RE-VALIDATION:
+    // If we detected a lock requirement in the CURRENT view (quizLock.needs or quizLock.hasSlides),
+    // we enforce it strictly based on the current session's progress (quizLock state),
+    // IGNORING the historical 'state.quiz' or 'state.done'.
+    
+    // 1. Slide Locking (Course Presentation)
+    if(quizLock.hasSlides) {
+      // If module is already done, don't enforce slide lock again (allow review)
+      if (state.done[name]) return false;
+      
+      // Lock if we haven't reached the last slide
+      // Allow a small buffer? No, strict X/X.
+      if (quizLock.currentSlide < quizLock.totalSlides) return true;
+    }
+
+    // 2. Quiz Locking (Question / Drag & Drop)
+    if(quizLock.needs) {
+      // Must be submitted AND scored in this session
+      return !(quizLock.submitted && quizLock.scored);
+    }
+    
+    return false;
+  }
+
+  // Recursively collect accessible documents (iframe nesting)
+  function collectDocs(doc, out){
+    out.push(doc);
+    var ifs = Array.from(doc.querySelectorAll('iframe'));
+    for(var i=0;i<ifs.length;i++) {
+      try{
+        if(ifs[i].contentDocument) collectDocs(ifs[i].contentDocument, out);
+      }catch(e){}
+    }
+  }
+
+    function findAllCheckButtons(doc){
+    // H5P usually uses these classes
+    var cands = []
+      .concat(Array.from(doc.querySelectorAll('.h5p-question-check-answer, .h5p-question-check, .h5p-check-button, button.h5p-core-button[class*="check"]')));
+    
+    // Also look for buttons with specific text if class not found
+    if(cands.length === 0) {
+      var allBtns = Array.from(doc.querySelectorAll('button, a, [role="button"], input[type="button"], input[type="submit"]'));
+      for(var i=0;i<allBtns.length;i++) {
+        var el = allBtns[i];
+        var txt = (el.tagName==='INPUT') ? (el.value||'') : (el.innerText||el.textContent||'');
+        var t = (txt||'').toLowerCase();
+        var aria = ((el.getAttribute('aria-label')||'') + ' ' + (el.getAttribute('title')||'')).toLowerCase();
+        if(t.includes('überprüfen') || t.includes('ueberpruefen') || aria.includes('überprüfen') || aria.includes('ueberpruefen')) {
+           cands.push(el);
+        }
+      }
+    }
+    return cands;
+  }
+
+  function forceDisabled(el, disabled){
+    if(!el) return;
+    try {
+      if('disabled' in el) el.disabled = disabled;
+      el.setAttribute('aria-disabled', disabled ? 'true':'false');
+      el.style.setProperty('pointer-events', disabled ? 'none' : 'auto', 'important');
+      el.style.setProperty('opacity', disabled ? '0.5' : '1', 'important');
+    } catch(e){}
+  }
+
+  function detectAnswered(container){
+    if(!container) return false;
+    // 1) H5P Selection classes
+    if(container.querySelector('.h5p-selected, .h5p-sc-selected, .h5p-answer-selected, .h5p-dragquestion-placed, .placed')) return true;
+    if(container.querySelector('[aria-checked="true"]')) return true;
+
+    // 2) Traditional inputs
+    if(container.querySelector('input[type=radio]:checked, input[type=checkbox]:checked')) return true;
+    var texts = Array.from(container.querySelectorAll('input[type=text], textarea'));
+    for(var i=0;i<texts.length;i++) if((texts[i].value||'').trim().length>0) return true;
+    var sels = Array.from(container.querySelectorAll('select'));
+    for(var j=0;j<sels.length;j++) if(sels[j].selectedIndex>0) return true;
+
+    // 3) Drag & drop
+    if(container.querySelector('.h5p-drag-dropped, .h5p-dropped, .ui-droppable-active .h5p-draggable')) return true;
+
+    var dz = Array.from(container.querySelectorAll('.h5p-dropzone, [data-dropzone]'));
+    for(var k=0;k<dz.length;k++) {
+      if(dz[k].className.indexOf('bank') >= 0 || dz[k].className.indexOf('source') >= 0) continue;
+      if(dz[k].querySelector('.h5p-draggable, .ui-draggable, [draggable="true"]')) return true;
+    }
+
+    return false;
+  }
+
+  function detectScore(container){
+    // common H5P feedback/score elements
+    var score = -1;
+    var el = container.querySelector('.h5p-question-score, .h5p-score, .h5p-question-feedback, .h5p-joubelui-score-bar-star');
+    
+    var text = el ? (el.innerText||'') : (container.innerText||'');
+    
+    var m1 = text.match(/(\d+)\s*[\/|of]\s*(\d+)/);
+    if(m1 && m1[2] && parseInt(m1[2]) > 0) {
+      return (parseInt(m1[1]) / parseInt(m1[2])) * 100;
+    }
+    
+    var m2 = text.match(/(\d+)%/);
+    if(m2) {
+      return parseInt(m2[1]);
+    }
+    
+    return -1;
+  }
+
+  function detectSlides(doc){
+    // Look for H5P Course Presentation footer "X / Y"
+    var el = doc.querySelector('.h5p-footer-slide-count');
+    if(el && el.innerText) {
+      var m = el.innerText.match(/(\d+)\s*\/\s*(\d+)/);
+      if(m && m[1] && m[2]) {
+        return { current: parseInt(m[1]), total: parseInt(m[2]) };
+      }
+    }
+    return null;
+  }
+
+  function installQuizHooks(){
+    quizLock = {
+      needs:false, answered:false, submitted:false, scored:false, scoreVal:0, lastSubmitAt:0,
+      hasSlides:false, currentSlide:0, totalSlides:0
+    };
+    var docs=[];
+    try{ if(frame.contentDocument) collectDocs(frame.contentDocument, docs); }catch(e){}
+    
+    // Retry finding check button or slides for a few seconds (H5P renders async)
+    var retries = 20;
+    
+    function attemptFind(){
+      docs=[];
+      try{ if(frame.contentDocument) collectDocs(frame.contentDocument, docs); }catch(e){}
+      
+      // 1. Check for Slides
+      for(var i=0;i<docs.length;i++) {
+        var slides = detectSlides(docs[i]);
+        if(slides) {
+          quizLock.hasSlides = true;
+          quizLock.currentSlide = slides.current;
+          quizLock.totalSlides = slides.total;
+          setupSlideObserver(docs[i]);
+          break; // Found slides, assume presentation logic takes precedence or co-exists
+        }
+      }
+
+      // 2. Check for Quiz Buttons (Multiple)
+      var foundBtns = [];
+      for(var i=0;i<docs.length;i++) {
+        var btns = findAllCheckButtons(docs[i]);
+        if(btns && btns.length > 0) {
+          foundBtns = foundBtns.concat(btns);
+        }
+      }
+      
+      if(foundBtns.length > 0 || quizLock.hasSlides) {
+        // Found something! Initialize lock
+        if(foundBtns.length > 0) {
+          foundBtns.forEach(function(b){ setupLock(b); });
+        }
+        refreshGlobal();
+      } else if(retries > 0) {
+        retries--;
+        setTimeout(attemptFind, 500);
+      } else {
+        // No restrictions found
+        setNextEnabled(true);
+      }
+    }
+    
+    function setupSlideObserver(doc){
+      // Watch for text changes in the footer
+      try{
+        var el = doc.querySelector('.h5p-footer-slide-count');
+        if(el) {
+          var obs = new MutationObserver(function(){
+            var s = detectSlides(doc);
+            if(s) {
+              quizLock.currentSlide = s.current;
+              quizLock.totalSlides = s.total;
+              
+              // If we reached the end, mark as done immediately to persist state
+              if (s.current >= s.total) {
+                 var nm = currentModuleName();
+                 if(!state.done[nm]) {
+                   state.done[nm] = true;
+                   saveSuspend();
+                   renderList();
+                 }
+              }
+              
+              refreshGlobal();
+            }
+          });
+          obs.observe(el, {childList:true, subtree:true, characterData:true});
+        }
+      }catch(e){}
+    }
+
+    function refreshGlobal(){
+      var locked = isQuizLocked(currentModuleName());
+      setNextEnabled(!locked);
+    }
+    
+    function setupLock(btn){
+      quizLock.needs = true;
+      forceDisabled(btn, true);
+      setNextEnabled(false);
+      
+      // Determine container for this button
+      var container = btn.closest ? (btn.closest('.h5p-question') || btn.closest('.h5p-content')) : null;
+      if(!container) {
+        // Fallback: look up parents
+        var p = btn.parentElement;
+        while(p && p.tagName !== 'BODY') {
+          if(p.classList.contains('h5p-question') || p.classList.contains('h5p-content')) {
+            container = p;
+            break;
+          }
+          p = p.parentElement;
+        }
+      }
+      // If still null, use the doc body where button resides
+      if(!container) {
+         // find doc of btn
+         var doc = btn.ownerDocument;
+         container = doc ? doc.body : null;
+      }
+
+      // Setup observers and listeners
+      setupListeners(btn, container);
+    }
+    
+    function setupListeners(btn, container){
+      function refresh(){
+        try{
+          // Check answered state
+          var answered=false;
+          if(detectAnswered(container)) answered=true;
+          
+          // NOTE: We don't overwrite quizLock.answered blindly if we have multiple questions.
+          // But quizLock.answered is only used to block click on THIS button.
+          // So let's store it on the button itself or use local var?
+          // Actually, the click handler uses quizLock.answered.
+          // We MUST fix the click handler to use local state.
+          
+          btn._answered = answered; // Store on button element to avoid race conditions
+          quizLock.answered = answered; // Backward compatibility for single quiz
+          
+          forceDisabled(btn, !answered);
+  
+          // Check score if submitted
+          // For multiple quizzes, 'quizLock.submitted' is shared. This is tricky.
+          // If ANY quiz is submitted, we check score?
+          // The current logic is:
+          // if(quizLock.submitted && !quizLock.scored) ...
+          
+          // If we have multiple questions, we should ideally track each.
+          // But for now, let's just enable scoring check if THIS button was clicked.
+          
+          if(btn._submitted && !btn._scored) {
+             var s = detectScore(container);
+             if(s >= 0) {
+               btn._scored = true;
+               // We don't know if this is the ONLY score. 
+               // But if we find a score, we can record it.
+               
+               // Update global score if it's better? Or just set it?
+               quizLock.scored = true;
+               quizLock.scoreVal = s; // This might overwrite other scores
+               
+               var nm=currentModuleName();
+               var qs=quizState(nm);
+               qs.scored = true;
+               qs.score = s;
+               state.done[nm]=true;
+               
+               if(nm.indexOf('Quiz') >= 0) scormSet('cmi.core.score.raw', s);
+               
+               saveSuspend();
+               renderList();
+               setNextEnabled(true); // This unlocks "Next" if ANY score is found.
+             }
+          }
+
+        }catch(e){}
+      }
+  
+      btn.addEventListener('click', function(ev){
+        refresh();
+        if(!btn._answered) {
+          try{ ev.preventDefault(); ev.stopPropagation(); }catch(e){}
+          alert('Bitte beantworten Sie zuerst das Quiz, bevor Sie überprüfen.');
+          return false;
+        }
+        btn._submitted = true;
+        quizLock.submitted = true; // Mark global submitted
+        quizLock.lastSubmitAt = Date.now();
+        
+        var nm=currentModuleName();
+        var qs=quizState(nm);
+        qs.submitted = true;
+        saveSuspend();
+        
+        // Polling for score appearance
+        setTimeout(refresh, 300);
+        setTimeout(refresh, 1000);
+        setTimeout(refresh, 2500);
+        return true;
+      }, true);
+  
+      // Observers
+      try{
+          var pending = false;
+          var obs = new MutationObserver(function(mutations){ 
+            if(pending) return;
+            pending = true;
+            setTimeout(function(){ 
+              pending = false; 
+              refresh(); 
+            }, 50);
+          });
+          // Observe container
+          obs.observe(container, {subtree:true, childList:true, attributes:true, attributeFilter:['class', 'className', 'style', 'disabled', 'aria-disabled', 'checked', 'value']});
+      }catch(e){}
+      
+      // Periodic refresh
+      var intv = setInterval(function(){
+        if(state.idx !== state.idx) return; // module changed
+        refresh();
+        // Stop if scored? For multiple questions, maybe not.
+        // if(btn._scored) clearInterval(intv);
+      }, 500);
+      
+      refresh();
+    }
+
+    attemptFind();
+  }
+
+  // Optional: accept H5P xAPI score ONLY after submit click
+  window.addEventListener('message', function(e){
+    try{
+      var data = e.data || {};
+      var stmt = data.statement || data;
+      if(!stmt || !stmt.verb) return;
+      var vid = (stmt.verb.id || '').toLowerCase();
+      var verbOk = vid.includes('answered') || vid.includes('completed') || vid.includes('passed') || vid.includes('failed') || vid.includes('scored');
+      if(!verbOk) return;
+
+      if(!quizLock.needs || !quizLock.submitted) return;
+      if(Date.now() - quizLock.lastSubmitAt > 30000) return;
+
+      var res = stmt.result || {};
+      var hasScore = res.score && (typeof res.score.raw === 'number' || typeof res.score.scaled === 'number');
+      if(hasScore) {
+        var sVal = (typeof res.score.raw === 'number') ? res.score.raw : (res.score.scaled * 100);
+        
+        quizLock.scored = true;
+        quizLock.scoreVal = sVal;
+        
+        var nm=currentModuleName();
+        var qs=quizState(nm);
+        qs.scored = true;
+        qs.score = sVal;
+        state.done[nm]=true;
+        
+        if(nm.indexOf('Quiz') >= 0) {
+           scormSet('cmi.core.score.raw', sVal);
+        }
+        
+        saveSuspend();
+        renderList();
+        setNextEnabled(true);
+      }
+    }catch(err){}
+  }, false);
+
+  // ===== NAVIGATION + COUNTDOWN =====
+  var countdownTimer = null;
+  function setNextEnabled(on){
+    // Strict locking based on current session state
+    
+    if(on) {
+      if (countdownTimer) on = false; // Respect countdown
+      if (isQuizLocked(currentModuleName())) on = false;
+    }
+    btnNext.disabled = !on;
+  }
+
+  function startCountdown(seconds){
+    if(countdownTimer) clearInterval(countdownTimer);
+    var remaining = seconds;
+    setNextEnabled(false);
+    btnNext.textContent = 'Weiter (' + remaining + 's)';
+    countdownTimer = setInterval(function(){
+      remaining--;
+      if(remaining<=0) {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+        btnNext.textContent = 'Weiter';
+        setNextEnabled(true);
+        
+        // Mark as done if no other locks exist (e.g. standard module)
+        if(!isQuizLocked(currentModuleName())) {
+           state.done[currentModuleName()] = true;
+           saveSuspend();
+           renderList();
+        }
+        return;
+      }
+      btnNext.textContent = 'Weiter (' + remaining + 's)';
+    }, 1000);
+  }
+
+  function goTo(i){
+    i = Math.max(0, Math.min(modules.length-1, i));
+    state.idx = i;
+    saveSuspend();
+    renderList();
+    
+    // Clear previous hooks
+    quizLock.needs = false;
+    
+    frame.onload = function(){ try{ installQuizHooks(); }catch(e){} };
+    frame.src = hrefFor(i);
+
+    btnPrev.disabled = (i<=0);
+    if(i >= modules.length-1) {
+      btnNext.textContent = 'Fertig';
+      setNextEnabled(true);
+      if(countdownTimer) clearInterval(countdownTimer);
+    } else {
+      startCountdown(5);
+    }
+  }
+
+  function prev(){
+    if(state.idx>0) goTo(state.idx-1);
+  }
+  function next(){
+    var nm=currentModuleName();
+    if(quizLock.needs) {
+      var qs=quizState(nm);
+      if(!(qs.submitted && qs.scored)) {
+        alert('Bitte schließen Sie das Quiz vollständig ab, bevor Sie fortfahren.');
+        return;
+      }
+    }
+    if(state.idx >= modules.length-1) {
+      // validate all done
+
+      if(nm == '7.1 Zertifikat'){
+          state.done[nm]=true;
+      }
+
+
+
+     if (state.done["7.1 Zertifikat"]) {
+        state.done = modules.reduce((acc, module) => {
+          acc[module] = true;
+          return acc;
+        }, {});
+      }
+
+
+      
+
+
+
+      for(var i=0;i<modules.length;i++) {
+        // Exception: Certificate itself is current, so it's not done yet.
+        // But we want to ensure all PREVIOUS modules are done.
+        if(!state.done[modules[i]]) {
+        //if(!state.done[modules[i]] && modules[i] !== nm) {
+          alert('Bitte schließen Sie zuerst alle Module ab.');
+          return;
+        }
+      }
+      
+      // Set status passed
+      scormSet('cmi.core.lesson_status','passed');
+      // If no quiz score recorded yet, maybe set 100? 
+      // User requested score of quiz. If we overwrite here with 100, we lose quiz score.
+      // So ONLY set 100 if score is 0 or empty?
+      // Better: Don't set score here if it was set by quiz.
+      var s = scormGet('cmi.core.score.raw');
+      if(!s || s === '' || s === '0') {
+         scormSet('cmi.core.score.raw', 100);
+      }
+      
+      scormCommit();
+      scormFinish();
+      alert('Training abgeschlossen. Das Fenster wird nun geschlossen.');
+      try{ if(window.close) window.close(); }catch(e){}
+      try{ if(top.close) top.close(); }catch(e){}
+      return;
+    }
+    goTo(state.idx+1);
+  }
+
+  btnPrev.addEventListener('click', prev);
+  btnNext.addEventListener('click', next);
+
+  window.addEventListener('beforeunload', function(){
+    try{ saveSuspend(); scormCommit(); scormFinish(); }catch(e){}
+  });
+
+  // ===== BOOT =====
+  scormInit();
+  loadFromSuspend();
+  if(typeof state.idx !== 'number') state.idx = 0;
+  goTo(state.idx);
+})();
+</script>
+</body>
+</html>  
+

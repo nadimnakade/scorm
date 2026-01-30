@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<manifest identifier="com.H5PAuthor.64PraktischeTippsfrdasArbeitslebenbung.f800d114-4698-4171-874a-8d9392af6982" version="1" xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2" xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd http://www.imsglobal.org/xsd/imsmd_rootv1p2p1 imsmd_rootv1p2p1.xsd http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+    <adlcp:location>metadata.xml</adlcp:location>
+  </metadata>
+  <organizations default="H5P_Author">
+    <organization identifier="H5P_Author">
+      <title>6.4 Praktische Tipps für das Arbeitsleben - Übung</title>
+      <item identifier="item_00" identifierref="resource_00">
+        <title>6.4 Praktische Tipps für das Arbeitsleben - Übung</title>
+        <adlcp:masteryscore>100</adlcp:masteryscore>
+        <metadata>
+          <schema>ADL SCORM</schema>
+          <schemaversion>1.2</schemaversion>
+          <adlcp:location>metadata.xml</adlcp:location>
+        </metadata>
+      </item>
+      <metadata>
+        <schema>ADL SCORM</schema>
+        <schemaversion>1.2</schemaversion>
+        <adlcp:location>metadata.xml</adlcp:location>
+      </metadata>
+    </organization>
+  </organizations>
+  <resources>
+    <metadata>
+      <schema>ADL SCORM</schema>
+      <schemaversion>1.2</schemaversion>
+      <adlcp:location>metadata.xml</adlcp:location>
+    </metadata>
+    <resource identifier="resource_00" type="webcontent" href="index.html" adlcp:scormtype="sco">
+      <metadata>
+        <schema>ADL SCORM</schema>
+        <schemaversion>1.2</schemaversion>
+        <adlcp:location>metadata.xml</adlcp:location>
+      </metadata>
+      <file href="SCORM_API_wrapper.js"/>
+      <file href="fonts/h5p-core-23.eot"/>
+      <file href="fonts/h5p-core-23.svg"/>
+      <file href="fonts/h5p-core-23.ttf"/>
+      <file href="fonts/h5p-core-23.woff"/>
+      <file href="frame.bundle.js"/>
+      <file href="h5p-adaptor.js"/>
+      <file href="index.html"/>
+      <file href="main.bundle.js"/>
+      <file href="styles/h5p-admin.css"/>
+      <file href="styles/h5p-confirmation-dialog.css"/>
+      <file href="styles/h5p-core-button.css"/>
+      <file href="styles/h5p.css"/>
+      <file href="workspace/FontAwesome-4.5/FontAwesome.otf"/>
+      <file href="workspace/FontAwesome-4.5/README.md"/>
+      <file href="workspace/FontAwesome-4.5/fontawesome-webfont.eot"/>
+      <file href="workspace/FontAwesome-4.5/fontawesome-webfont.svg"/>
+      <file href="workspace/FontAwesome-4.5/fontawesome-webfont.ttf"/>
+      <file href="workspace/FontAwesome-4.5/fontawesome-webfont.woff"/>
+      <file href="workspace/FontAwesome-4.5/fontawesome-webfont.woff2"/>
+      <file href="workspace/FontAwesome-4.5/h5p-font-awesome.min.css"/>
+      <file href="workspace/FontAwesome-4.5/library.json"/>
+      <file href="workspace/H5P.Column-1.18/README.md"/>
+      <file href="workspace/H5P.Column-1.18/icon.svg"/>
+      <file href="workspace/H5P.Column-1.18/language/af.json"/>
+      <file href="workspace/H5P.Column-1.18/language/ar.json"/>
+      <file href="workspace/H5P.Column-1.18/language/bg.json"/>
+      <file href="workspace/H5P.Column-1.18/language/bs.json"/>
+      <file href="workspace/H5P.Column-1.18/language/ca.json"/>
+      <file href="workspace/H5P.Column-1.18/language/cs.json"/>
+      <file href="workspace/H5P.Column-1.18/language/cy.json"/>
+      <file href="workspace/H5P.Column-1.18/language/da.json"/>
+      <file href="workspace/H5P.Column-1.18/language/de.json"/>
+      <file href="workspace/H5P.Column-1.18/language/el.json"/>
+      <file href="workspace/H5P.Column-1.18/language/es-mx.json"/>
+      <file href="workspace/H5P.Column-1.18/language/es.json"/>
+      <file href="workspace/H5P.Column-1.18/language/et.json"/>
+      <file href="workspace/H5P.Column-1.18/language/eu.json"/>
+      <file href="workspace/H5P.Column-1.18/language/fa.json"/>
+      <file href="workspace/H5P.Column-1.18/language/fi.json"/>
+      <file href="workspace/H5P.Column-1.18/language/fr.json"/>
+      <file href="workspace/H5P.Column-1.18/language/gl.json"/>
+      <file href="workspace/H5P.Column-1.18/language/he.json"/>
+      <file href="workspace/H5P.Column-1.18/language/hu.json"/>
+      <file href="workspace/H5P.Column-1.18/language/it.json"/>
+      <file href="workspace/H5P.Column-1.18/language/ja.json"/>
+      <file href="workspace/H5P.Column-1.18/language/ka.json"/>
+      <file href="workspace/H5P.Column-1.18/language/ko.json"/>
+      <file href="workspace/H5P.Column-1.18/language/lt.json"/>
+      <file href="workspace/H5P.Column-1.18/language/lv.json"/>
+      <file href="workspace/H5P.Column-1.18/language/mn.json"/>
+      <file href="workspace/H5P.Column-1.18/language/nb.json"/>
+      <file href="workspace/H5P.Column-1.18/language/nl.json"/>
+      <file href="workspace/H5P.Column-1.18/language/nn.json"/>
+      <file href="workspace/H5P.Column-1.18/language/pl.json"/>
+      <file href="workspace/H5P.Column-1.18/language/pt-br.json"/>
+      <file href="workspace/H5P.Column-1.18/language/pt.json"/>
+      <file href="workspace/H5P.Column-1.18/language/ro.json"/>
+      <file href="workspace/H5P.Column-1.18/language/ru.json"/>
+      <file href="workspace/H5P.Column-1.18/language/sl.json"/>
+      <file href="workspace/H5P.Column-1.18/language/sma.json"/>
+      <file href="workspace/H5P.Column-1.18/language/sme.json"/>
+      <file href="workspace/H5P.Column-1.18/language/smj.json"/>
+      <file href="workspace/H5P.Column-1.18/language/sr.json"/>
+      <file href="workspace/H5P.Column-1.18/language/sv.json"/>
+      <file href="workspace/H5P.Column-1.18/language/sw.json"/>
+      <file href="workspace/H5P.Column-1.18/language/te.json"/>
+      <file href="workspace/H5P.Column-1.18/language/tr.json"/>
+      <file href="workspace/H5P.Column-1.18/language/uk.json"/>
+      <file href="workspace/H5P.Column-1.18/language/vi.json"/>
+      <file href="workspace/H5P.Column-1.18/language/zh.json"/>
+      <file href="workspace/H5P.Column-1.18/library.json"/>
+      <file href="workspace/H5P.Column-1.18/presave.js"/>
+      <file href="workspace/H5P.Column-1.18/scripts/h5p-column.js"/>
+      <file href="workspace/H5P.Column-1.18/semantics.json"/>
+      <file href="workspace/H5P.Column-1.18/styles/h5p-column.css"/>
+      <file href="workspace/H5P.Column-1.18/upgrades.js"/>
+      <file href="workspace/H5P.FontIcons-1.0/fonts/h5p.eot"/>
+      <file href="workspace/H5P.FontIcons-1.0/fonts/h5p.svg"/>
+      <file href="workspace/H5P.FontIcons-1.0/fonts/h5p.ttf"/>
+      <file href="workspace/H5P.FontIcons-1.0/fonts/h5p.woff"/>
+      <file href="workspace/H5P.FontIcons-1.0/library.json"/>
+      <file href="workspace/H5P.FontIcons-1.0/styles/h5p-font-icons.css"/>
+      <file href="workspace/H5P.JoubelUI-1.3/README.md"/>
+      <file href="workspace/H5P.JoubelUI-1.3/css/joubel-help-dialog.css"/>
+      <file href="workspace/H5P.JoubelUI-1.3/css/joubel-icon.css"/>
+      <file href="workspace/H5P.JoubelUI-1.3/css/joubel-message-dialog.css"/>
+      <file href="workspace/H5P.JoubelUI-1.3/css/joubel-progress-circle.css"/>
+      <file href="workspace/H5P.JoubelUI-1.3/css/joubel-progressbar.css"/>
+      <file href="workspace/H5P.JoubelUI-1.3/css/joubel-score-bar.css"/>
+      <file href="workspace/H5P.JoubelUI-1.3/css/joubel-simple-rounded-button.css"/>
+      <file href="workspace/H5P.JoubelUI-1.3/css/joubel-slider.css"/>
+      <file href="workspace/H5P.JoubelUI-1.3/css/joubel-speech-bubble.css"/>
+      <file href="workspace/H5P.JoubelUI-1.3/css/joubel-tip.css"/>
+      <file href="workspace/H5P.JoubelUI-1.3/css/joubel-ui.css"/>
+      <file href="workspace/H5P.JoubelUI-1.3/fonts/joubel.eot"/>
+      <file href="workspace/H5P.JoubelUI-1.3/fonts/joubel.svg"/>
+      <file href="workspace/H5P.JoubelUI-1.3/fonts/joubel.ttf"/>
+      <file href="workspace/H5P.JoubelUI-1.3/fonts/joubel.woff"/>
+      <file href="workspace/H5P.JoubelUI-1.3/js/joubel-help-dialog.js"/>
+      <file href="workspace/H5P.JoubelUI-1.3/js/joubel-message-dialog.js"/>
+      <file href="workspace/H5P.JoubelUI-1.3/js/joubel-progress-circle.js"/>
+      <file href="workspace/H5P.JoubelUI-1.3/js/joubel-progressbar.js"/>
+      <file href="workspace/H5P.JoubelUI-1.3/js/joubel-score-bar.js"/>
+      <file href="workspace/H5P.JoubelUI-1.3/js/joubel-simple-rounded-button.js"/>
+      <file href="workspace/H5P.JoubelUI-1.3/js/joubel-slider.js"/>
+      <file href="workspace/H5P.JoubelUI-1.3/js/joubel-speech-bubble.js"/>
+      <file href="workspace/H5P.JoubelUI-1.3/js/joubel-throbber.js"/>
+      <file href="workspace/H5P.JoubelUI-1.3/js/joubel-tip.js"/>
+      <file href="workspace/H5P.JoubelUI-1.3/js/joubel-ui.js"/>
+      <file href="workspace/H5P.JoubelUI-1.3/library.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/README.md"/>
+      <file href="workspace/H5P.MultiChoice-1.16/css/multichoice.css"/>
+      <file href="workspace/H5P.MultiChoice-1.16/fonts/icomoon.eot"/>
+      <file href="workspace/H5P.MultiChoice-1.16/fonts/icomoon.svg"/>
+      <file href="workspace/H5P.MultiChoice-1.16/fonts/icomoon.ttf"/>
+      <file href="workspace/H5P.MultiChoice-1.16/fonts/icomoon.woff"/>
+      <file href="workspace/H5P.MultiChoice-1.16/icon.svg"/>
+      <file href="workspace/H5P.MultiChoice-1.16/js/multichoice.js"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/af.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/ar.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/bg.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/bs.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/ca.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/cs.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/da.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/de.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/el.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/es-mx.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/es.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/et.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/eu.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/fa.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/fi.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/fr.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/ga.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/gl.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/he.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/hi.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/hu.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/it.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/ja.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/ka.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/km.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/ko.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/lt.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/lv.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/mk.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/mn.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/nb.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/nl.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/nn.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/pl.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/pt-br.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/pt.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/ru.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/sl.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/sma.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/sme.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/smj.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/sr.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/sv.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/sw.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/te.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/th.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/tr.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/uk.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/vi.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/zh-hans.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/zh-hant.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/language/zh-tw.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/library.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/presave.js"/>
+      <file href="workspace/H5P.MultiChoice-1.16/semantics.json"/>
+      <file href="workspace/H5P.MultiChoice-1.16/upgrades.js"/>
+      <file href="workspace/H5P.Question-1.5/README.md"/>
+      <file href="workspace/H5P.Question-1.5/images/minus-one.svg"/>
+      <file href="workspace/H5P.Question-1.5/images/plus-one.svg"/>
+      <file href="workspace/H5P.Question-1.5/library.json"/>
+      <file href="workspace/H5P.Question-1.5/scripts/explainer.js"/>
+      <file href="workspace/H5P.Question-1.5/scripts/question.js"/>
+      <file href="workspace/H5P.Question-1.5/scripts/score-points.js"/>
+      <file href="workspace/H5P.Question-1.5/styles/explainer.css"/>
+      <file href="workspace/H5P.Question-1.5/styles/question.css"/>
+      <file href="workspace/H5P.Transition-1.0/library.json"/>
+      <file href="workspace/H5P.Transition-1.0/transition.js"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/h5p-editor-range-list.css"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/h5p-editor-range-list.js"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/ar.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/bg.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/ca.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/cs.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/de.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/el.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/en.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/es-mx.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/es.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/et.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/eu.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/fi.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/fr.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/gl.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/it.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/ka.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/ko.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/lt.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/lv.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/mn.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/nb.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/nl.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/nn.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/pl.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/pt-br.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/pt.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/ru.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/sl.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/sma.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/sme.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/smj.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/sv.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/sw.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/language/uk.json"/>
+      <file href="workspace/H5PEditor.RangeList-1.0/library.json"/>
+      <file href="workspace/H5PEditor.ShowWhen-1.0/h5p-show-when.css"/>
+      <file href="workspace/H5PEditor.ShowWhen-1.0/h5p-show-when.js"/>
+      <file href="workspace/H5PEditor.ShowWhen-1.0/library.json"/>
+      <file href="workspace/H5PEditor.TableList-1.0/h5p-editor-table-list.css"/>
+      <file href="workspace/H5PEditor.TableList-1.0/h5p-editor-table-list.js"/>
+      <file href="workspace/H5PEditor.TableList-1.0/library.json"/>
+      <file href="workspace/content/content.json"/>
+      <file href="workspace/h5p.json"/>
+    </resource>
+  </resources>
+</manifest>
